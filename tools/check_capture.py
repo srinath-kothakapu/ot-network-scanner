@@ -12,7 +12,10 @@ import sys
 
 
 def tshark(pcap, *args):
-    return subprocess.run(["tshark", "-r", pcap, *args], capture_output=True, text=True, check=True).stdout
+    r = subprocess.run(["tshark", "-r", pcap, *args], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"tshark {' '.join(args)} failed: {r.stderr.strip()}")
+    return r.stdout
 
 
 def main(pcap, inventory_json):
@@ -20,10 +23,14 @@ def main(pcap, inventory_json):
         inv = json.load(f)
     problems = []
 
-    # severity 0x800000 = error; written as a number so older tshark versions accept it
-    malformed = tshark(pcap, "-Y", "_ws.malformed || _ws.expert.severity == 8388608").strip()
+    malformed = tshark(pcap, "-Y", "_ws.malformed").strip()
     if malformed:
         problems.append("malformed packets:\n" + malformed)
+    # expert info with severity "error" (0x800000); tshark versions print it as text or number
+    sev = tshark(pcap, "-Y", "_ws.expert", "-T", "fields", "-e", "_ws.expert.severity").replace(",", " ").split()
+    errors = [v for v in sev if v.lower() in ("error", "8388608", "0x00800000")]
+    if errors:
+        problems.append(f"{len(errors)} expert-info errors")
 
     counts = {}
     for proto in ("arp", "snmp", "modbus", "opcua", "pn_dcp"):
