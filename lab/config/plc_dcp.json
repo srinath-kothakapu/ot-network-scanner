@@ -1,0 +1,10 @@
+{
+  "typeOfStation": "EXA-PLC 3100",
+  "nameOfStation": "plc-line1",
+  "vendorId": "0ABC",
+  "deviceId": "0101",
+  "role": "IO-Controller",
+  "ip": "10.20.0.21",
+  "netmask": "255.255.255.0",
+  "gateway": "0.0.0.0"
+}

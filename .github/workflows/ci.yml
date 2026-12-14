@@ -1,0 +1,46 @@
+name: ci
+
+on: [push, pull_request]
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt ruff
+      - run: ruff check .
+      - run: pytest -v
+
+  lab:
+    # the virtual lab needs root for network namespaces and raw sockets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install tools
+        run: |
+          sudo apt-get update -q
+          echo "wireshark-common wireshark-common/install-setuid boolean false" | sudo debconf-set-selections
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q snmpd tshark tcpdump
+          sudo systemctl stop snmpd || true
+          pip install -r requirements.txt
+      - name: scan the lab, check the capture with tshark
+        run: sudo env PATH="$PATH" PYTHON="$(which python)" tools/lab_scan.sh out
+      - name: end-to-end tests against the lab
+        run: |
+          sudo env PATH="$PATH" PYTHON="$(which python)" lab/lab.sh up
+          sudo env PATH="$PATH" "$(which python)" -m pytest -v tests/test_lab_scan.py
+          sudo env PATH="$PATH" lab/lab.sh down
+      - name: summary
+        if: always()
+        run: cat out/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab-scan
+          path: out/

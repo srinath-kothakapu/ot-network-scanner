@@ -1,0 +1,19 @@
+[project]
+name = "netscan"
+version = "0.1.0"
+description = "Find devices in an OT network and identify vendor, model and firmware (SNMP, Modbus TCP, OPC UA, PROFINET DCP)"
+requires-python = ">=3.10"
+dependencies = ["asyncua>=1.1"]
+
+[project.optional-dependencies]
+lab = ["pymodbus>=3.9"]
+test = ["pytest>=8", "pymodbus>=3.9"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

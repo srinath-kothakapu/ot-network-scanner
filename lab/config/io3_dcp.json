@@ -1,0 +1,8 @@
+{
+  "typeOfStation": "EXA-IO 8DO",
+  "nameOfStation": "io-station-3",
+  "vendorId": "0ABC",
+  "deviceId": "0204",
+  "role": "IO-Device",
+  "ip": "0.0.0.0"
+}

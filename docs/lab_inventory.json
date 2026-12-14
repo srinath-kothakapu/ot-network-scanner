@@ -1,0 +1,201 @@
+[
+  {
+    "ip": "10.20.0.2",
+    "mac": "02:00:00:20:00:02",
+    "name": "edge-router",
+    "vendor": null,
+    "model": null,
+    "article": null,
+    "firmware": null,
+    "serial": null,
+    "description": "Linux edge router running net-snmp",
+    "protocols": [
+      "SNMP"
+    ],
+    "open_ports": [],
+    "sources": {},
+    "findings": [
+      "SNMP answers to community 'public'"
+    ],
+    "gaps": [
+      "SNMP has only the system group, no ENTITY-MIB (no model/firmware); vendor could come from IANA enterprise number 8072 in sysObjectID"
+    ]
+  },
+  {
+    "ip": "10.20.0.11",
+    "mac": "02:00:00:20:00:11",
+    "name": "sw-line1",
+    "vendor": "Example Networks GmbH",
+    "model": "IES-8TX-24V",
+    "article": "IES-8TX-24V",
+    "firmware": "V2.4.1",
+    "serial": "SN22140087",
+    "description": "Managed industrial Ethernet switch, 8x 10/100TX",
+    "protocols": [
+      "SNMP"
+    ],
+    "open_ports": [],
+    "sources": {
+      "vendor": "SNMP",
+      "model": "SNMP",
+      "firmware": "SNMP",
+      "article": "SNMP"
+    },
+    "findings": [
+      "SNMP answers to community 'public'"
+    ],
+    "gaps": []
+  },
+  {
+    "ip": "10.20.0.21",
+    "mac": "02:00:00:20:00:21",
+    "name": "plc-line1",
+    "vendor": "Example Automation AG",
+    "model": "EXA-PLC 3100",
+    "article": "3100-CPU-01",
+    "firmware": "V3.1.2 (build 1187)",
+    "serial": null,
+    "description": null,
+    "protocols": [
+      "Modbus TCP",
+      "OPC UA",
+      "PROFINET DCP"
+    ],
+    "open_ports": [
+      502,
+      4840
+    ],
+    "sources": {
+      "vendor": "OPC UA",
+      "model": "OPC UA",
+      "firmware": "OPC UA",
+      "article": "Modbus"
+    },
+    "findings": [
+      "OPC UA allows anonymous login",
+      "OPC UA offers SecurityPolicy None"
+    ],
+    "gaps": [],
+    "profinet_id": "VendorID 0x0ABC, DeviceID 0x0101",
+    "profinet_role": "IO-Controller"
+  },
+  {
+    "ip": "10.20.0.23",
+    "mac": "02:00:00:20:00:23",
+    "name": "io-station-2",
+    "vendor": "PROFINET vendor 0x0ABC",
+    "model": "EXA-IO 16DI",
+    "article": null,
+    "firmware": null,
+    "serial": null,
+    "description": null,
+    "protocols": [
+      "PROFINET DCP"
+    ],
+    "open_ports": [],
+    "sources": {
+      "vendor": "DCP",
+      "model": "DCP"
+    },
+    "findings": [],
+    "gaps": [
+      "PROFINET DCP gives no firmware; needs an I&M0 record read (not implemented yet)"
+    ],
+    "profinet_id": "VendorID 0x0ABC, DeviceID 0x0203",
+    "profinet_role": "IO-Device"
+  },
+  {
+    "ip": "10.20.0.31",
+    "mac": "02:00:00:20:00:31",
+    "name": null,
+    "vendor": "Example Metering",
+    "model": "Energy meter EM340",
+    "article": "EM-340-TCP",
+    "firmware": "1.07",
+    "serial": null,
+    "description": null,
+    "protocols": [
+      "Modbus TCP"
+    ],
+    "open_ports": [
+      502
+    ],
+    "sources": {
+      "vendor": "Modbus",
+      "model": "Modbus",
+      "firmware": "Modbus",
+      "article": "Modbus"
+    },
+    "findings": [],
+    "gaps": []
+  },
+  {
+    "ip": "10.20.0.32",
+    "mac": "02:00:00:20:00:32",
+    "name": null,
+    "vendor": null,
+    "model": null,
+    "article": null,
+    "firmware": null,
+    "serial": null,
+    "description": null,
+    "protocols": [
+      "Modbus TCP"
+    ],
+    "open_ports": [
+      502
+    ],
+    "sources": {},
+    "findings": [],
+    "gaps": [
+      "Modbus device does not identify itself (function 43: exception 01 (illegal function))"
+    ]
+  },
+  {
+    "ip": "10.20.0.40",
+    "mac": "02:00:00:20:00:40",
+    "name": null,
+    "vendor": null,
+    "model": null,
+    "article": null,
+    "firmware": null,
+    "serial": null,
+    "description": null,
+    "protocols": [],
+    "open_ports": [
+      80,
+      102
+    ],
+    "sources": {},
+    "findings": [],
+    "gaps": [
+      "no supported protocol answered; open ports suggest: HTTP, S7comm / ISO-TSAP (Siemens S7)"
+    ]
+  },
+  {
+    "ip": null,
+    "mac": "02:00:00:20:00:33",
+    "name": "io-station-3",
+    "vendor": "PROFINET vendor 0x0ABC",
+    "model": "EXA-IO 8DO",
+    "article": null,
+    "firmware": null,
+    "serial": null,
+    "description": null,
+    "protocols": [
+      "PROFINET DCP"
+    ],
+    "open_ports": [],
+    "sources": {
+      "vendor": "DCP",
+      "model": "DCP"
+    },
+    "findings": [],
+    "gaps": [
+      "PROFINET device has no IP address set",
+      "PROFINET DCP gives no firmware; needs an I&M0 record read (not implemented yet)"
+    ],
+    "profinet_id": "VendorID 0x0ABC, DeviceID 0x0204",
+    "profinet_role": "IO-Device"
+  }
+]

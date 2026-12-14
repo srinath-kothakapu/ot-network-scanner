@@ -1,0 +1,10 @@
+{
+  "typeOfStation": "EXA-IO 16DI",
+  "nameOfStation": "io-station-2",
+  "vendorId": "0ABC",
+  "deviceId": "0203",
+  "role": "IO-Device",
+  "ip": "10.20.0.23",
+  "netmask": "255.255.255.0",
+  "gateway": "0.0.0.0"
+}
