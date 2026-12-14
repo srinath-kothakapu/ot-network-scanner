@@ -11,7 +11,7 @@ lab/lab.sh up
 trap 'kill $TCPDUMP 2>/dev/null || true; lab/lab.sh down' EXIT
 sleep 1
 
-tcpdump -i br-lab -w "$OUT/lab_scan.pcap" -U -q 2>/dev/null &
+tcpdump -Z root -i br-lab -w "$OUT/lab_scan.pcap" -U -q 2>/dev/null &
 TCPDUMP=$!
 sleep 1
 $PY -m netscan 10.20.0.0/24 -i br-lab -o "$OUT"
