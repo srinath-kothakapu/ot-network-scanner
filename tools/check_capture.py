@@ -16,10 +16,12 @@ def tshark(pcap, *args):
 
 
 def main(pcap, inventory_json):
-    inv = json.load(open(inventory_json))
+    with open(inventory_json) as f:
+        inv = json.load(f)
     problems = []
 
-    malformed = tshark(pcap, "-Y", "_ws.malformed || _ws.expert.severity == error").strip()
+    # severity 0x800000 = error; written as a number so older tshark versions accept it
+    malformed = tshark(pcap, "-Y", "_ws.malformed || _ws.expert.severity == 8388608").strip()
     if malformed:
         problems.append("malformed packets:\n" + malformed)
 
