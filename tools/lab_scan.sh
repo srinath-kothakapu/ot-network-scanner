@@ -19,12 +19,10 @@ sleep 1
 $PY -m netscan 10.20.0.0/24 -i br-lab -o "$OUT"
 sleep 1
 kill $TCPDUMP; wait $TCPDUMP 2>/dev/null || true
-ls -la "$CAP"
 cp "$CAP" "$OUT/lab_scan.pcap"
 chmod -R a+rX "$OUT"
 [ -n "${SUDO_USER:-}" ] && chown -R "$SUDO_USER" "$OUT"
 
-ls -la "$OUT"; id "${SUDO_USER:-root}"; tshark --version | head -1
 # check as the normal user if there is one; tshark doesn't need root to read a file
 if [ -n "${SUDO_USER:-}" ]; then
   sudo -u "$SUDO_USER" env PATH="$PATH" "$PY" tools/check_capture.py "$OUT/lab_scan.pcap" "$OUT/inventory.json"

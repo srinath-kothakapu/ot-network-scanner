@@ -12,7 +12,10 @@ import sys
 
 
 def tshark(pcap, *args):
-    r = subprocess.run(["tshark", "-r", pcap, *args], capture_output=True, text=True)
+    # feed the file on stdin: on Ubuntu, tshark's AppArmor profile can refuse to open paths itself
+    with open(pcap, "rb") as f:
+        r = subprocess.run(["tshark", "-r", "-", *args], stdin=f, capture_output=True)
+    r.stdout, r.stderr = r.stdout.decode(), r.stderr.decode()
     if r.returncode:
         raise SystemExit(f"tshark {' '.join(args)} failed: {r.stderr.strip()}")
     return r.stdout
