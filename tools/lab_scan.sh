@@ -11,12 +11,21 @@ lab/lab.sh up
 trap 'kill $TCPDUMP 2>/dev/null || true; lab/lab.sh down' EXIT
 sleep 1
 
-tcpdump -Z root -i br-lab -w "$OUT/lab_scan.pcap" -U -q 2>/dev/null &
+CAP=/tmp/otlab_scan.pcap   # tcpdump is AppArmor-confined on Ubuntu; /tmp is always allowed
+rm -f "$CAP"
+tcpdump -Z root -i br-lab -w "$CAP" -U -q 2>/dev/null &
 TCPDUMP=$!
 sleep 1
 $PY -m netscan 10.20.0.0/24 -i br-lab -o "$OUT"
 sleep 1
 kill $TCPDUMP; wait $TCPDUMP 2>/dev/null || true
-chmod 644 "$OUT/lab_scan.pcap"
+cp "$CAP" "$OUT/lab_scan.pcap"
+chmod -R a+rX "$OUT"
+[ -n "${SUDO_USER:-}" ] && chown -R "$SUDO_USER" "$OUT"
 
-$PY tools/check_capture.py "$OUT/lab_scan.pcap" "$OUT/inventory.json"
+# check as the normal user if there is one; tshark doesn't need root to read a file
+if [ -n "${SUDO_USER:-}" ]; then
+  sudo -u "$SUDO_USER" env PATH="$PATH" "$PY" tools/check_capture.py "$OUT/lab_scan.pcap" "$OUT/inventory.json"
+else
+  $PY tools/check_capture.py "$OUT/lab_scan.pcap" "$OUT/inventory.json"
+fi
